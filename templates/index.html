@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CardioGuard | AI Health Monitoring</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+
+            <div>
+                <h4>CardioGuard</h4>
+                <small>AI Health Monitor</small>
+            </div>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="#overview" class="nav-link active">
+            <i class="bi bi-grid"></i> Overview
+        </a>
+
+        <a href="#vitals" class="nav-link">
+            <i class="bi bi-heart-pulse"></i> Vital Signs
+        </a>
+
+        <a href="#ecg-section" class="nav-link">
+            <i class="bi bi-activity"></i> ECG Monitoring
+        </a>
+
+        <a href="#analytics" class="nav-link">
+            <i class="bi bi-bar-chart"></i> Analytics
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <i class="bi bi-shield-check"></i>
+                <div>
+                    <strong>AI System</strong>
+                    <small>Monitoring interface</small>
+                </div>
+            </div>
+
+            <p class="version">CardioGuard v1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h3>Health Dashboard</h3>
+                <p>Continuous cardiovascular monitoring overview</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span id="connectionStatus">System Ready</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">CG</div>
+
+                    <div>
+                        <strong>Patient Monitor</strong>
+                        <small>Demo Profile</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome-row">
+                <div>
+                    <h4>Monitoring Overview</h4>
+                    <p>Live simulated vital sign observations</p>
+                </div>
+
+                <span class="live-badge">
+                    <span class="status-dot"></span>
+                    LIVE SIMULATION
+                </span>
+            </div>
+
+
+            <!-- VITAL SIGN CARDS -->
+            <div class="row g-3" id="vitals">
+
+                <!-- HEART RATE -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <div class="metric-icon heart">
+                                <i class="bi bi-heart-pulse-fill"></i>
+                            </div>
+
+                            <span class="metric-label">HEART RATE</span>
+                        </div>
+
+                        <h2>
+                            <span id="heartRate">--</span>
+                            <small>BPM</small>
+                        </h2>
+
+                        <p class="metric-description">
+                            Heart beats per minute
+                        </p>
+
+                        <div class="metric-footer">
+                            Latest generated reading
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- BLOOD PRESSURE -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <div class="metric-icon pressure">
+                                <i class="bi bi-speedometer2"></i>
+                            </div>
+
+                            <span class="metric-label">BLOOD PRESSURE</span>
+                        </div>
+
+                        <h2>
+                            <span id="bloodPressure">--/--</span>
+                        </h2>
+
+                        <p class="metric-description">
+                            Systolic / Diastolic
+                        </p>
+
+                        <div class="metric-footer">
+                            Unit: mmHg
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- SPO2 -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <div class="metric-icon oxygen">
+                                <i class="bi bi-droplet-fill"></i>
+                            </div>
+
+                            <span class="metric-label">OXYGEN LEVEL</span>
+                        </div>
+
+                        <h2>
+                            <span id="spo2">--</span>
+                            <small>%</small>
+                        </h2>
+
+                        <p class="metric-description">
+                            Oxygen saturation
+                        </p>
+
+                        <div class="metric-footer">
+                            SpO₂ measurement
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- ECG -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <div class="metric-icon ecg">
+                                <i class="bi bi-activity"></i>
+                            </div>
+
+                            <span class="metric-label">ECG SIGNAL</span>
+                        </div>
+
+                        <h2 id="ecgStatus">--</h2>
+
+                        <p class="metric-description">
+                            Synthetic ECG waveform
+                        </p>
+
+                        <div class="metric-footer">
+                            Signal visualization
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MONITORING CONTROLS -->
+        <section class="row g-3 mt-2">
+
+            <div class="col-lg-8">
+                <div class="content-card control-card">
+
+                    <h5>Monitoring Controls</h5>
+
+                    <p>Control your simulated monitoring session.</p>
+
+                    <div class="control-actions">
+
+                        <button class="btn btn-start" id="startBtn">
+                            <i class="bi bi-play-fill"></i>
+                            Start Monitoring
+                        </button>
+
+                        <button class="btn btn-stop" id="stopBtn" disabled>
+                            <i class="bi bi-stop-fill"></i>
+                            Stop
+                        </button>
+
+                    </div>
+
+                    <div class="monitoring-info">
+                        <span>Session Status</span>
+                        <strong id="monitoringStatus">Stopped</strong>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- AI ALERT -->
+            <div class="col-lg-4">
+                <div class="content-card alert-card">
+
+                    <div class="section-heading">
+                        <h5>AI Anomaly Detection</h5>
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div id="alertBox" class="alert-state neutral">
+
+                        <i class="bi bi-hourglass-split"></i>
+
+                        <div>
+                            <strong>Waiting for readings</strong>
+                            <p>Start monitoring to receive model predictions.</p>
+                        </div>
+
+                    </div>
+
+                    <small class="muted">
+                        Experimental ML output, not a medical diagnosis.
+                    </small>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ECG WAVEFORM -->
+        <section class="content-card chart-card mt-3" id="ecg-section">
+
+            <div class="section-heading">
+                <div>
+                    <h5>ECG Waveform</h5>
+                    <p>Generated electrical activity signal</p>
+                </div>
+
+                <span class="chart-tag">LIVE SIGNAL</span>
+            </div>
+
+            <div class="ecg-container">
+                <canvas id="ecgChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="content-card chart-card mt-3" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h5>Vital Signs Analytics</h5>
+                    <p>Changes across recent generated readings</p>
+                </div>
+
+                <span class="chart-tag">HISTORY</span>
+            </div>
+
+            <div class="analytics-container">
+                <canvas id="historyChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <span>© 2026 CardioGuard</span>
+            <span>AI-powered cardiovascular monitoring prototype</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+</html>
